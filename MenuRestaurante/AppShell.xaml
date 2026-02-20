@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MenuRestaurante.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MenuRestaurante"
+    Title="MenuRestaurante"
+    xmlns:views="clr-namespace:MenuRestaurante.Views"
+    >
+
+    <FlyoutItem Title="Inicio" Icon="dotnet_bot.png" >
+        <ShellContent Title="Inicio" ContentTemplate="{ DataTemplate views:HomePage}"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Bebidas"  >
+        <ShellContent Title="Lista de bebidas" Route="BebidasPage" ContentTemplate="{ DataTemplate views:BebidasPage}"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Platos Fuertes" >
+        <ShellContent Title="Lista de platos"  Route="PlatosPage"  ContentTemplate="{ DataTemplate views:PlatosPage}"/>
+    </FlyoutItem>
+</Shell>

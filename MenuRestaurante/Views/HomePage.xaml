@@ -1,0 +1,22 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MenuRestaurante.Views.HomePage"
+             Title="Dona Olga"
+             BackgroundColor="{StaticResource OffWhite}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+            <Image Source="logo_restaurante.png" HeightRequest="120" HorizontalOptions="Center" />
+
+            <Label Text="Bienvenido al Restaurante" HorizontalOptions="Center" FontSize="18" TextColor="{StaticResource Secondary}"/>
+            <Label Text="DOÑA OLGA" HorizontalOptions="Center" FontSize="36" FontAttributes="Bold" TextColor="{StaticResource Primary}"/>
+
+            <BoxView HeightRequest="2" Color="{StaticResource Primary}" WidthRequest="100" HorizontalOptions="Center" Margin="0,10"/>
+
+            <Button Text="EXPLORAR PLATOS" Clicked="OnPlatosClicked" HeightRequest="60" />
+            <Button Text="VER BEBIDAS" Clicked="OnBebidasClicked" BackgroundColor="{StaticResource Secondary}" HeightRequest="60" />
+
+            <Label Text="Abierto hoy hasta las 11:00 PM" HorizontalOptions="Center" FontSize="12" TextColor="Gray" Margin="0,20"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MenuRestaurante.Views.PlatosPage"
+             Title="Nuestra Cocina"
+             BackgroundColor="{StaticResource OffWhite}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20,10" Spacing="5">
+            <Label Text="PLATOS FUERTES" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource Primary}" 
+                   HorizontalOptions="Start" />
+            <BoxView HeightRequest="2" 
+                     Color="{StaticResource Primary}" 
+                     WidthRequest="50" 
+                     HorizontalOptions="Start" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" 
+                        x:Name="PlatosList" 
+                        SelectionMode="Single" 
+                        SelectionChanged="PlatosList_SelectionChanged"
+                       >
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardStyle}" 
+                           Margin="0,0,0,15">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+
+                            <Label Grid.Column="0" Grid.Row="0"
+                                   Text="{Binding Nombre}" 
+                                   FontAttributes="Bold" 
+                                   FontSize="20" 
+                                   TextColor="{StaticResource Black}" />
+
+                            <Label Grid.Column="0" Grid.Row="1"
+                                   Text="Especialidad de la casa preparada al momento"
+                                   FontSize="13"
+                                   TextColor="{StaticResource Gray500}"
+                                   Margin="0,5,0,0" />
+
+                            <VerticalStackLayout Grid.Column="1" Grid.RowSpan="2" 
+                                                 VerticalOptions="Center" 
+                                                 HorizontalOptions="End">
+                                <Label Text="{Binding Precio, StringFormat='RD${0:F0}'}" 
+                                       TextColor="{StaticResource Primary}" 
+                                       FontAttributes="Bold" 
+                                       FontSize="24" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
